@@ -370,7 +370,7 @@ function renderFooter(isHome = false): string {
 }
 
 function renderWorkCard(article: Article, sizesAttr = '100vw'): string {
-  return `                    <div role="listitem" class="work-item w-dyn-item">
+  return `                    <div role="listitem" class="work-item w-dyn-item" data-category="${article.category}">
                       <a aria-label="${article.title}" class="work-card w-inline-block" data-cursor-marquee-text="Read article →" data-player-update-size="cover" data-video-on-hover="not-active" data-video-src="" href="/werk/${article.slug}">
                         <div class="work-card_media">
                           <img loading="lazy" src="${article.quoteImage}" alt="${article.title}" sizes="${sizesAttr}" class="video-card-visual__img" />
@@ -1012,6 +1012,14 @@ ${teamGalleryHtml}
 ${renderFooter(true)}
       </main>`;
 
+const workCategories = ['All', ...Array.from(new Set(ARTICLES.map((a) => a.category)))];
+const workFilterMenuItemsHtml = workCategories
+  .map(
+    (category, idx) =>
+      `                      <button type="button" role="menuitemradio" aria-checked="${idx === 0 ? 'true' : 'false'}" class="work-filter-option${idx === 0 ? ' is-active' : ''}" data-work-filter="${category}"><span>${category}</span></button>`
+  )
+  .join('\n');
+
 const workGridItemsHtml = ARTICLES.map((article) => renderWorkCard(article, '100vw')).join('\n');
 
 export const WORK_MAIN_HTML = `      <main data-barba="container" class="main-wrapper">
@@ -1030,6 +1038,19 @@ ${renderNavbar('work')}
                   </h1>
                 </div>
                 <div class="work-collection w-dyn-list">
+                  <div class="work-filter-dropdown" data-work-dropdown="">
+                    <button type="button" class="work-filter-trigger" data-work-filter-toggle="" aria-haspopup="menu" aria-expanded="false" aria-label="Filter articles by theme">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="7" y1="12" x2="17" y2="12"></line>
+                        <line x1="10" y1="18" x2="14" y2="18"></line>
+                      </svg>
+                      <span class="work-filter-trigger__label" data-work-filter-label="">Filter</span>
+                    </button>
+                    <div class="work-filter-menu" role="menu" aria-label="Article themes">
+${workFilterMenuItemsHtml}
+                    </div>
+                  </div>
                   <div data-work-grid="" role="list" class="work-grid w-dyn-items">
 ${workGridItemsHtml}
                   </div>
@@ -1037,6 +1058,86 @@ ${workGridItemsHtml}
                 <div class="css-embed w-embed">
                   <style>
                     [data-video-on-hover="active"] video { opacity: 1; }
+                    .work-collection {
+                      position: relative;
+                    }
+                    .work-filter-dropdown {
+                      position: absolute;
+                      top: -4.2em;
+                      right: 0;
+                      z-index: 30;
+                    }
+                    .work-filter-trigger {
+                      appearance: none;
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 0.5em;
+                      background: #ffffff;
+                      color: #111111;
+                      border: 1px solid rgba(17, 17, 17, 0.14);
+                      border-radius: 999px;
+                      padding: 0.55em 1em;
+                      font-size: 0.875em;
+                      font-weight: 500;
+                      line-height: 1.2;
+                      cursor: pointer;
+                      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+                    }
+                    .work-filter-trigger:hover {
+                      border-color: rgba(17, 17, 17, 0.5);
+                    }
+                    .work-filter-trigger.has-filter {
+                      background-color: #111111;
+                      color: #ffffff;
+                      border-color: #111111;
+                    }
+                    .work-filter-menu {
+                      display: none;
+                      position: absolute;
+                      top: calc(100% + 0.5em);
+                      right: 0;
+                      min-width: 240px;
+                      max-height: 70vh;
+                      overflow-y: auto;
+                      background: #ffffff;
+                      border: 1px solid rgba(17, 17, 17, 0.12);
+                      border-radius: 1em;
+                      padding: 0.45em;
+                      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+                      flex-direction: column;
+                      gap: 0.2em;
+                    }
+                    .work-filter-dropdown.is-open .work-filter-menu {
+                      display: flex;
+                    }
+                    .work-filter-option {
+                      appearance: none;
+                      width: 100%;
+                      text-align: left;
+                      background: transparent;
+                      color: #111111;
+                      border: none;
+                      border-radius: 0.65em;
+                      padding: 0.6em 0.85em;
+                      font-size: 0.875em;
+                      line-height: 1.3;
+                      cursor: pointer;
+                      transition: background-color 0.15s ease, color 0.15s ease;
+                    }
+                    .work-filter-option:hover {
+                      background-color: rgba(17, 17, 17, 0.06);
+                    }
+                    .work-filter-option.is-active {
+                      background-color: #111111;
+                      color: #ffffff;
+                      font-weight: 500;
+                    }
+                    .work-item.is-hidden {
+                      display: none;
+                    }
+                    .work-grid.is-filtered > * {
+                      margin-top: 0 !important;
+                    }
                     .work-grid {
                       display: grid;
                       grid-template-columns: repeat(3, 1fr);
@@ -1052,6 +1153,15 @@ ${workGridItemsHtml}
                       .work-grid > *:nth-child(2n) { margin-top: -4em; }
                     }
                     @media (max-width: 767px) {
+                      .work-filter-dropdown {
+                        position: static;
+                        display: flex;
+                        justify-content: flex-end;
+                        margin-bottom: 1em;
+                      }
+                      .work-filter-trigger {
+                        padding: 0.45em 0.75em;
+                      }
                       .work-grid { gap: 1em; grid-template-columns: 1fr; }
                       .work-grid > * { margin-top: 0 !important; }
                     }

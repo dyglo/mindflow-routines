@@ -192,6 +192,59 @@ export default function App() {
 
     const handleLinkClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
+
+      const filterToggle = target?.closest<HTMLButtonElement>('[data-work-filter-toggle]');
+      if (filterToggle) {
+        const dropdown = filterToggle.closest('[data-work-dropdown]');
+        if (dropdown) {
+          const isOpen = dropdown.classList.toggle('is-open');
+          filterToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        return;
+      }
+
+      const filterBtn = target?.closest<HTMLButtonElement>('[data-work-filter]');
+      if (filterBtn) {
+        const selected = filterBtn.getAttribute('data-work-filter') ?? 'All';
+        const scope = filterBtn.closest('.work_wrapper') ?? wrapper;
+        const dropdown = filterBtn.closest('[data-work-dropdown]');
+        const toggleBtn = dropdown?.querySelector<HTMLButtonElement>('[data-work-filter-toggle]');
+        const labelEl = dropdown?.querySelector<HTMLElement>('[data-work-filter-label]');
+
+        scope.querySelectorAll<HTMLButtonElement>('[data-work-filter]').forEach((btn) => {
+          const active = btn === filterBtn;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+        if (toggleBtn) {
+          toggleBtn.classList.toggle('has-filter', selected !== 'All');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (labelEl) {
+          labelEl.textContent = selected === 'All' ? 'Filter' : selected;
+        }
+        dropdown?.classList.remove('is-open');
+
+        const grid = scope.querySelector('[data-work-grid]');
+        grid?.classList.toggle('is-filtered', selected !== 'All');
+        scope.querySelectorAll<HTMLElement>('.work-item[data-category]').forEach((item) => {
+          const matches = selected === 'All' || item.getAttribute('data-category') === selected;
+          item.classList.toggle('is-hidden', !matches);
+        });
+        window.lenis?.resize();
+        window.ScrollTrigger?.refresh();
+        return;
+      }
+
+      if (!target?.closest('[data-work-dropdown]')) {
+        wrapper.querySelectorAll('[data-work-dropdown].is-open').forEach((openDropdown) => {
+          openDropdown.classList.remove('is-open');
+          openDropdown
+            .querySelector('[data-work-filter-toggle]')
+            ?.setAttribute('aria-expanded', 'false');
+        });
+      }
+
       const anchor = target?.closest('a');
       if (!anchor) return;
 

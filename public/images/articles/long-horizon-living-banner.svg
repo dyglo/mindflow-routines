@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#F5F3EA"/>
+  <!-- Organic sky cloud shape -->
+  <path d="M0 0 L1248 0 Q1152 126.00000000000001 896.0000000000001 126.00000000000001 Q704 198 448.00000000000006 162 Q192 216 0 144 Z" fill="#E3ECD8"/>
+  <!-- Layered pastel hills -->
+  <path d="M0 474 Q448.00000000000006 384 927.9999999999999 449 T1600 364 L1600 524 L0 524 Z" fill="#C5D8B8" opacity="0.8"/>
+  <path d="M0 514 Q400 444 880.0000000000001 494 T1600 429 L1600 539 L0 539 Z" fill="#94B487" opacity="0.55"/>
+  <!-- Ground horizon -->
+  <rect x="0" y="504" width="1600" height="396" fill="#F5F3EA"/>
+  <!-- Fence line -->
+  <path d="M0 504 L1600 496" stroke="#1D2321" stroke-width="2" opacity="0.65"/>
+  <path d="M0 516 L1600 508" stroke="#1D2321" stroke-width="1.5" opacity="0.5"/>
+  <!-- Birds & botanical tree -->
+  <g transform="translate(608,216) scale(1.2)" fill="none" stroke="#1D2321" stroke-width="2.2" stroke-linecap="round">
+    <path d="M0 0 Q6 -7 12 0 Q18 -7 24 0"/>
+    <path d="M32 -12 Q37 -18 42 -12 Q47 -18 52 -12"/>
+    <path d="M16 14 Q20 9 25 14 Q30 9 34 14"/>
+  </g>
+  <g transform="translate(1312,558) scale(1.1)" stroke="#1D2321" stroke-linecap="round" fill="none">
+    <path d="M0 0 Q-4 -90 2 -180" stroke-width="5"/>
+    <path d="M0 -95 Q-45 -135 -75 -170 M-35 -128 Q-65 -125 -82 -140" stroke-width="3"/>
+    <path d="M1 -120 Q48 -155 78 -195 M35 -148 Q68 -148 88 -165" stroke-width="3"/>
+    <path d="M2 -150 Q-18 -195 -32 -230 M2 -155 Q22 -198 38 -232" stroke-width="2.5"/>
+    <circle cx="-75" cy="-170" r="9" fill="#F4A261" stroke="none" opacity="0.85"/>
+    <circle cx="78" cy="-195" r="11" fill="#F4A261" stroke="none" opacity="0.85"/>
+    <circle cx="-32" cy="-230" r="8" fill="#F4A261" stroke="none" opacity="0.85"/>
+    <circle cx="38" cy="-232" r="10" fill="#F4A261" stroke="none" opacity="0.85"/>
+  </g>
+  <!-- Hand-drawn hatched foliage tufts -->
+  <g transform="translate(256,648) scale(1.265)">
+    <path d="M-45 0 Q-30 -28 0 -32 Q32 -28 45 0 Z" fill="#344E41" opacity="0.88"/>
+    <path d="M-38 -2 L-28 -22 M-25 -2 L-16 -27 M-10 -2 L-5 -30 M5 -2 L8 -28 M18 -2 L25 -23 M30 -2 L38 -16" stroke="#1D2321" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(448,774) scale(1.035)">
+    <path d="M-45 0 Q-30 -28 0 -32 Q32 -28 45 0 Z" fill="#8C6249" opacity="0.88"/>
+    <path d="M-38 -2 L-28 -22 M-25 -2 L-16 -27 M-10 -2 L-5 -30 M5 -2 L8 -28 M18 -2 L25 -23 M30 -2 L38 -16" stroke="#1D2321" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1248,702) scale(1.38)">
+    <path d="M-45 0 Q-30 -28 0 -32 Q32 -28 45 0 Z" fill="#344E41" opacity="0.88"/>
+    <path d="M-38 -2 L-28 -22 M-25 -2 L-16 -27 M-10 -2 L-5 -30 M5 -2 L8 -28 M18 -2 L25 -23 M30 -2 L38 -16" stroke="#1D2321" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1376,801) scale(0.9774999999999999)">
+    <path d="M-45 0 Q-30 -28 0 -32 Q32 -28 45 0 Z" fill="#8C6249" opacity="0.88"/>
+    <path d="M-38 -2 L-28 -22 M-25 -2 L-16 -27 M-10 -2 L-5 -30 M5 -2 L8 -28 M18 -2 L25 -23 M30 -2 L38 -16" stroke="#1D2321" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Focal colorful illustration -->
+  
+      <g transform="translate(800,576)">
+        <circle cx="0" cy="-35" r="70" fill="#FAF6EC" stroke="#1D2321" stroke-width="3"/>
+        <polygon points="0,-88 14,-35 0,-18 -14,-35" fill="#E76F51" stroke="#1D2321" stroke-width="2"/>
+        <polygon points="0,18 14,-35 0,-18 -14,-35" fill="#3A5A40" stroke="#1D2321" stroke-width="2"/>
+        <circle cx="0" cy="-35" r="7" fill="#F4A261" stroke="#1D2321" stroke-width="2"/>
+      </g>
+  <!-- Subtle foreground grass ticks -->
+  <g stroke="#1D2321" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+    <path d="M224.00000000000003 810 L256 792 M992 792 L1040 792 M608 684 L656 684"/>
+  </g>
+</svg>
